@@ -1,0 +1,22 @@
+{% extends 'academy/base.html' %}
+{% block title %}Блог розробника · DevPortfolio{% endblock %}
+{% block content %}
+<section class="inner blog-page">
+    <a class="back" href="{% url 'home' %}">← Головна</a>
+    <p class="eyebrow"><i></i> НОТАТКИ З РОЗРОБКИ</p>
+    <h1>Блог <em>розробника.</em></h1>
+    <p class="intro">Практичні нотатки про Python, Django та створення вебпроєктів.</p>
+    <div class="blog-filters" aria-label="Фільтри статей">
+        <a class="filter-chip {% if not active_category and not active_tag %}active{% endif %}" href="{% url 'blog_list' %}">Усі статті</a>
+        {% for category in categories %}<a class="filter-chip {% if active_category == category %}active{% endif %}" href="?category={{ category.slug }}">{{ category.name }}</a>{% endfor %}
+        {% for tag in tags %}<a class="filter-chip {% if active_tag == tag %}active{% endif %}" href="?tag={{ tag.slug }}">#{{ tag.name }}</a>{% endfor %}
+    </div>
+    <div class="post-list">
+        {% for post in posts %}
+        <article class="post-card"><div class="post-meta"><span>{{ post.category.name }}</span><time datetime="{{ post.created_at|date:'Y-m-d' }}">{{ post.created_at|date:'j E Y' }}</time></div><h2><a href="{% url 'blog_detail' post.slug %}">{{ post.title }}</a></h2><p>{{ post.excerpt }}</p><div class="tags">{% for tag in post.tags.all %}<a class="filter-chip" href="?tag={{ tag.slug }}">#{{ tag.name }}</a>{% endfor %}</div><a class="under" href="{% url 'blog_detail' post.slug %}">Читати статтю ↗</a></article>
+        {% empty %}
+        <div class="empty-state"><h2>{% if active_category or active_tag %}Статей за цим фільтром поки немає.{% else %}Статті скоро з’являться.{% endif %}</h2><p>Нові матеріали можна додати через панель керування сайтом.</p>{% if active_category or active_tag %}<a class="under" href="{% url 'blog_list' %}">Показати всі статті ↗</a>{% endif %}</div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

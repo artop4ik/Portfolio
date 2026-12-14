@@ -1,0 +1,3 @@
+<div class="cards">{% for project in projects %}<a class="card" href="{% url 'project_detail' project.pk %}"><div class="preview {% cycle 'mint' 'violet' 'orange' %}" aria-hidden="true">
+<div class="window"><div class="dots">● ● ●</div>{% autoescape off %}{% cycle '<div class="board"><i></i><i></i><i></i></div>' '<div class="editor"><b>{ }</b><i></i><i></i><i></i></div>' '<div class="chat"><i></i><i></i><i></i></div>' %}{% endautoescape %}</div></div>
+<div class="cardbody"><h3>{{ project.name }} <span>↗</span></h3><p>{{ project.description|truncatechars:105 }}</p><div class="tags">{% for skill in project.technologies.all %}<small>{{ skill.name }}</small>{% endfor %}</div></div></a>{% empty %}<p>Проєкти скоро з’являться тут.</p>{% endfor %}</div>

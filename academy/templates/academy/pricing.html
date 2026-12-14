@@ -1,0 +1,52 @@
+{% extends 'academy/base.html' %}
+{% load static %}
+{% block title %}Послуги та ціни · DevPortfolio{% endblock %}
+{% block content %}
+<section class="inner pricing-page">
+    <a class="back" href="{% url 'home' %}">← Головна</a>
+    <p class="eyebrow"><i></i> ПОСЛУГИ ТА ОЦІНКА</p>
+    <h1>Знайдемо формат<br>для <em>твого проєкту.</em></h1>
+    <p class="intro">Орієнтовні пакети для старту. Фінальна вартість залежить від обсягу та узгоджується до початку роботи.</p>
+
+    <div class="package-grid">
+        {% for package in packages %}
+        <article class="package {% if package.key == 'standard' %}package-featured{% endif %}">
+            {% if package.key == 'standard' %}<span class="package-badge">ПОПУЛЯРНИЙ</span>{% endif %}
+            <p class="package-name">{{ package.name }}</p>
+            <h2>{{ package.price }} <small>₴</small></h2>
+            <p class="package-description">{{ package.description }}</p>
+            <ul>{% for feature in package.features %}<li>{{ feature }}</li>{% endfor %}</ul>
+            <a class="button" href="#calculator" data-package="{{ package.key }}">Обрати пакет <span>↘</span></a>
+        </article>
+        {% endfor %}
+    </div>
+
+    <section class="section comparison" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">Порівняння пакетів<span>.</span></h2>
+        <div class="table-scroll"><table>
+            <thead><tr><th scope="col">Що входить</th>{% for package in packages %}<th scope="col">{{ package.name }}</th>{% endfor %}</tr></thead>
+            <tbody>
+                <tr><th scope="row">Вартість</th>{% for package in packages %}<td><strong>{{ package.price }} ₴</strong></td>{% endfor %}</tr>
+                <tr><th scope="row">Кількість сторінок</th>{% for package in packages %}<td>до {{ package.pages }}</td>{% endfor %}</tr>
+                <tr><th scope="row">Адаптивний дизайн</th>{% for package in packages %}<td class="yes">Так</td>{% endfor %}</tr>
+                <tr><th scope="row">Панель Django</th><td>—</td><td class="yes">Так</td><td class="yes">Так</td></tr>
+                <tr><th scope="row">Індивідуальний функціонал</th><td>—</td><td>—</td><td class="yes">Так</td></tr>
+            </tbody>
+        </table></div>
+    </section>
+
+    <section class="section calculator" id="calculator" aria-labelledby="calculator-title">
+        <div><p class="eyebrow"><i></i> ШВИДКА ОЦІНКА</p><h2 id="calculator-title">Калькулятор вартості<span>.</span></h2><p class="muted">Додаткова сторінка — 1 200 ₴. Обери функції, які потрібні.</p></div>
+        <form method="get" action="{% url 'pricing' %}" class="calculator-form">
+            <label for="package">Пакет</label>
+            <select name="package" id="package">{% for package in packages %}<option value="{{ package.key }}" data-pages="{{ package.pages }}" {% if package.key == selected_package.key %}selected{% endif %}>{{ package.name }} — {{ package.price }} ₴ (до {{ package.pages }} стор.)</option>{% endfor %}</select>
+            <label for="pages">Усього сторінок</label>
+            <input type="number" id="pages" name="pages" min="1" max="50" value="{{ selected_pages }}">
+            <fieldset><legend>Додаткові функції</legend>{% for key, item in extras.items %}<label class="checkline"><input type="checkbox" name="extras" value="{{ key }}" {% if key in selected_extras %}checked{% endif %}> {{ item.0 }} <span>+{{ item.1 }} ₴</span></label>{% endfor %}</fieldset>
+            <button class="button" type="submit" name="calculate" value="1">Розрахувати ↗</button>
+            {% if calculated %}<output class="estimate" aria-live="polite"><span>Орієнтовна вартість</span><strong>{{ estimate }} ₴</strong><small>Попередня оцінка, остаточний кошторис погодимо після обговорення задачі.</small></output>{% endif %}
+        </form>
+    </section>
+</section>
+<script src="{% static 'academy/pricing.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% load static %}<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#141615"><title>{% block title %}Артем — Python-розробник{% endblock %}</title><link rel="stylesheet" href="{% static 'academy/site.css' %}"></head>
+<body id="top"><a class="skip" href="#content">До вмісту</a>
+<header><div class="wrap bar"><a class="brand" href="{% url 'home' %}"><b aria-hidden="true">&lt;/&gt;</b>DevPortfolio<span>.</span></a>
+<nav aria-label="Головна навігація"><a href="{% url 'project_list' %}">Проєкти</a><a href="{% url 'pricing' %}">Послуги</a><a href="{% url 'blog_list' %}">Блог</a><a href="{% url 'home' %}#skills">Навички</a><a href="{% url 'home' %}#about">Про мене</a><a href="{% url 'contacts' %}">Контакти</a></nav></div></header>
+<main id="content" class="wrap">{% block content %}{% endblock %}</main>
+<footer class="wrap"><span>© {% now "Y" %} Артем · DevPortfolio</span><a href="#top">Нагору ↑</a></footer></body></html>

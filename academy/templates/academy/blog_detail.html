@@ -1,0 +1,12 @@
+{% extends 'academy/base.html' %}
+{% block title %}{{ post.title }} · Блог DevPortfolio{% endblock %}
+{% block content %}
+<article class="inner article-page">
+    <a class="back" href="{% url 'blog_list' %}">← До блогу</a>
+    <p class="eyebrow"><i></i> {{ post.category.name|upper }}</p>
+    <h1>{{ post.title }}</h1>
+    <div class="post-meta"><time datetime="{{ post.created_at|date:'Y-m-d' }}">{{ post.created_at|date:'j E Y' }}</time><div class="tags">{% for tag in post.tags.all %}<a class="filter-chip" href="{% url 'blog_list' %}?tag={{ tag.slug }}">#{{ tag.name }}</a>{% endfor %}</div></div>
+    <p class="article-excerpt">{{ post.excerpt }}</p>
+    <div class="article-body">{{ post.body|linebreaks }}</div>
+</article>
+{% endblock %}

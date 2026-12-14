@@ -1,0 +1,14 @@
+{% extends 'academy/base.html' %}
+
+{% block title %}Контакти · DevPortfolio{% endblock %}
+
+{% block content %}
+<section class="inner">
+    <a class="back" href="{% url 'home' %}">← Головна</a>
+    <h1>Контакти<span>.</span></h1>
+    <p class="intro">Маєш запитання про мій проєкт або ідею для спільної роботи? Напиши мені в Telegram — @{{ telegram_username }}.</p>
+    <div class="actions">
+        <a class="button" href="https://t.me/{{ telegram_username }}">Написати в Telegram ↗</a>
+    </div>
+</section>
+{% endblock %}
